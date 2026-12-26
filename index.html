@@ -1275,9 +1275,11 @@ function readLlp(t){
   if(b.length!==4){bb=allSet(b.length);unfix++;r.issues.push('An LLPIN ends with 4 digits. This one has '+b.length+'.')}
   else{w=[];bb=new Set();fb.forEach(function(ch,j){if(!/[0-9]/.test(ch)){bb.add(j);w.push('“'+ch+'”');if(TO_DIGIT[ch]){fb[j]=TO_DIGIT[ch];fixable++}else unfix++}});
     if(w.length)r.issues.push('The last four characters must be digits, but '+andList(w)+' '+(w.length>1?'are not':'is not')+'.');else bb=null}
-  r.id=a+'-'+b;
+  r.id=h>=0?a+'-'+b:t;
   r.segs=[{k:'a',t:a,bad:ba,miss:!a},{k:'h',t:'-'},{k:'b',t:b,bad:bb,miss:!b}];
-  if(!r.issues.length)r.ok=true;else if(fixable&&!unfix)r.fix=fa.join('')+'-'+fb.join('');else r.fix=closestFormat(t,'llpin');
+  if(!r.issues.length && h>=0)r.ok=true;
+else if(fixable&&!unfix&&h>=0)r.fix=fa.join('')+'-'+fb.join('');
+else r.fix=closestFormat(t,'llpin');
   return r;
 }
 function other(what,c){
