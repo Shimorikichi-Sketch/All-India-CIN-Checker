@@ -809,7 +809,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}h1,h2,h3{text-wrap:bala
   .cin-pop .xp-list>li{padding-right:45px}
 }
 
-@media (prefers-reduced-motion:reduce) and (max-width:900px) and (hover:none) and (pointer:coarse){
+@media (prefers-reduced-motion:reduce) and (max-width:1100px) and (hover:none) and (pointer:coarse){
   .cin-pop .xp-seg,.cin-pop .xp-list>li,.filters button,.acts .ghost{transition:none!important}
 }
 @media (max-width:380px) and (hover:none) and (pointer:coarse){
@@ -821,6 +821,133 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}h1,h2,h3{text-wrap:bala
   .cin-pop .xp-list{grid-template-columns:1fr}
   .cin-pop .xp-list>li{min-height:0;padding:11px 50px 11px 11px}
   .cin-pop .xp-list>li>code,.cin-pop .xp-list>li>b,.cin-pop .xp-list>li>span{overflow-wrap:normal;word-break:normal}
+}
+
+
+
+/* V2.7 — audit-friendly touch result cards and calmer CIN sequencing.
+   Everything in this block is restricted to touch-first phone/tablet layouts.
+   Laptop and desktop presentation and timing are intentionally untouched. */
+@media (max-width:1100px) and (hover:none) and (pointer:coarse){
+  /* Keep the five-column desktop table from squeezing on compact tablets. */
+  .result-table, .result-table tbody{display:block;width:100%;}
+  .result-table thead{display:none;}
+  .result-table tr.row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      "meta status"
+      "identifier identifier"
+      "company company"
+      "actions actions";
+    align-items:center;
+    gap:7px 12px;
+    width:100%;
+    margin:0 0 12px;
+    padding:10px 12px;
+    border:1px solid var(--line2);
+    border-radius:14px;
+    background:var(--surface);
+    box-shadow:0 2px 9px rgba(25,35,58,.045);
+  }
+  .result-table tr.row:hover td{background:transparent;}
+  .result-table tr.row>td{display:block;width:auto;min-width:0;padding:0;border:0;}
+  .result-table .c-line{
+    grid-area:meta;order:0;width:auto;
+    justify-self:start;align-self:center;
+    display:inline-flex;align-items:center;
+    min-height:24px;padding:2px 8px;
+    border-radius:7px;background:var(--soft);
+    color:var(--muted);font:600 11.5px/1.25 var(--mono);
+    letter-spacing:.015em;white-space:nowrap;
+  }
+  .result-table .c-line{grid-area:meta;}
+  .result-table .c-line::before{content:"Line ";}
+  .result-table .c-res{grid-area:status;}
+  .result-table .c-num{grid-area:identifier;}
+  .result-table .c-company{grid-area:company;}
+  .result-table .c-info{grid-area:actions;}
+  .result-table .c-res{
+    grid-area:status;order:0;
+    justify-self:end;align-self:center;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+    gap:5px 7px;min-width:0;max-width:100%;margin:0;
+    font-size:12.5px;line-height:1.3;white-space:normal;
+  }
+  .result-table .c-res .res{gap:5px;white-space:nowrap;font-weight:650;}
+  .result-table .c-res .tag{
+    margin:0;padding:2px 6px;border-radius:6px;
+    font-size:10.5px;line-height:1.25;white-space:normal;
+  }
+  .result-table .c-num{
+    grid-area:identifier;order:0;min-width:0;width:100%;
+    white-space:normal;
+  }
+  .result-table .rowbtn{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    width:100%;min-height:46px;margin:0;padding:9px 11px;
+    border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line2));
+    border-radius:10px;background:var(--soft);
+    color:var(--ink);text-align:left;
+  }
+  .result-table .rowbtn:active{background:color-mix(in srgb,var(--brand) 8%,var(--surface));}
+  .result-table .rowbtn .num{
+    display:block;min-width:0;max-width:100%;
+    font:600 clamp(12px,3.5vw,14px)/1.6 var(--mono);
+    letter-spacing:.005em;white-space:normal;overflow-wrap:anywhere;
+  }
+  .result-table .rowbtn::after{margin-right:3px;}
+  .result-table .c-company{
+    grid-area:company;order:0;min-width:0;max-width:none;width:100%;
+    padding:0 1px;
+  }
+  .result-table .c-company .company-name{
+    display:block;max-width:100%;overflow-wrap:anywhere;
+    color:var(--muted);font-size:12.5px;font-weight:550;line-height:1.4;
+  }
+  .result-table .c-info{
+    grid-area:actions;order:0;min-width:0;width:100%;
+    padding-top:1px;
+  }
+  .result-table .row-show-info>summary{
+    display:flex;align-items:center;justify-content:space-between;
+    width:100%;min-height:44px;padding:8px 11px;
+    border-radius:9px;background:transparent;
+    font-size:12.5px;font-weight:600;white-space:normal;
+  }
+  .result-table .row-show-info[open]>summary{background:var(--soft);}
+  .result-table .row-show-info .info-content{padding:12px 4px 3px;}
+  .result-table .c-info .issues{margin:0;padding:2px 0 0;}
+  .result-table .c-info .issues li{padding:5px 0;font-size:13px;line-height:1.45;}
+  .result-table .c-info .fix-note{margin:9px 0 0;font-size:12px;line-height:1.45;color:var(--muted);}
+  .result-table .c-info .fix{
+    display:inline-flex;align-items:center;justify-content:center;
+    max-width:100%;min-height:46px;margin:9px 0 0;padding:9px 12px;
+    border-radius:9px;font-size:12.5px;line-height:1.35;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+  .result-table tr.detail{display:block;margin:-4px 0 14px;padding:0;border:0;}
+  .result-table tr.detail td{
+    display:block;width:100%;padding:16px 13px 18px;
+    border:1px solid var(--line);border-radius:12px;
+    background:var(--soft);
+  }
+  .result-table tr.detail .sentence{font-size:14px;line-height:1.5;margin-bottom:16px;}
+  .result-table tr.detail .anat .code{font-size:19px;}
+  .result-table .num{overflow-wrap:anywhere;}
+}
+
+@media (max-width:380px) and (hover:none) and (pointer:coarse){
+  .result-table tr.row{gap:6px 8px;padding:9px 10px;border-radius:12px;margin-bottom:10px;}
+  .result-table .c-res{font-size:11.5px;gap:4px 5px;}
+  .result-table .c-res .tag{font-size:10px;padding:2px 5px;}
+  .result-table .rowbtn{min-height:45px;padding:8px 9px;}
+  .result-table .rowbtn .num{font-size:12px;letter-spacing:-.025em;}
+  .result-table .c-company .company-name{font-size:12px;}
+}
+
+@media (prefers-reduced-motion:reduce) and (max-width:1100px) and (hover:none) and (pointer:coarse){
+  .result-table .rowbtn,.result-table .row-show-info>summary{transition:none!important;}
 }
 
 </style>
@@ -2099,8 +2226,8 @@ function xpSet(el,k,all){var segs=el.querySelectorAll('.xp-seg'),n=segs.length,h
 function xpPlay(el){clearTimeout(el.t);var n=el.querySelectorAll('.xp-seg').length,k=-1;
   if(still())return xpSet(el,n+1,true);
   /* Keep the original laptop timing exactly; make the same sequence more responsive on tablets and phones. */
-  var vw=window.innerWidth||document.documentElement.clientWidth,touchLayout=window.matchMedia&&window.matchMedia('(hover:none) and (pointer:coarse)').matches,mobile=touchLayout&&vw<=720,tablet=touchLayout&&vw<=900;
-  var first=mobile?180:tablet?260:900, intro=mobile?280:tablet?400:1100, part=mobile?380:tablet?520:1300;
+  var vw=window.innerWidth||document.documentElement.clientWidth,touchLayout=window.matchMedia&&window.matchMedia('(hover:none) and (pointer:coarse)').matches,mobile=touchLayout&&vw<=720,tablet=touchLayout&&vw<=1100;
+  var first=mobile?360:tablet?400:900, intro=mobile?500:tablet?540:1100, part=mobile?720:tablet?760:1300;
   xpSet(el,k);(function next(){el.t=setTimeout(function(){xpSet(el,++k);if(k<=n)next()},k<0?first:k===0?intro:part)})()}
 function xpClick(e){var p=e.target.closest('[data-part]'),el=p&&p.closest('.xp');if(el){clearTimeout(el.t);xpSet(el,+p.dataset.part+1,true)}}
 
@@ -2208,10 +2335,15 @@ function openCin(number,trigger){
   g.style.font=cs.fontWeight+' '+cs.fontSize+'/'+cs.lineHeight+' '+cs.fontFamily;
   var scale=Math.max(.18,Math.min(2.2,(from.width||200)/(g.offsetWidth||200)));
   g.style.visibility='visible';
+  var flyDuration=620;
+  if(window.matchMedia&&window.matchMedia('(hover:none) and (pointer:coarse)').matches){
+    var flyWidth=window.innerWidth||document.documentElement.clientWidth;
+    if(flyWidth<=720)flyDuration=700;else if(flyWidth<=1100)flyDuration=740;
+  }
   g.animate([
     {transform:'translate('+from.left+'px,'+(from.top+(from.height-g.offsetHeight*scale)/2)+'px) scale('+scale+')',opacity:1},
     {transform:'translate('+to.left+'px,'+(to.top+parseFloat(cs.paddingTop))+'px) scale(1)',opacity:.12}
-  ],{duration:620,easing:'cubic-bezier(.22,.72,.18,1)',fill:'both'}).onfinish=function(){
+  ],{duration:flyDuration,easing:'cubic-bezier(.22,.72,.18,1)',fill:'both'}).onfinish=function(){
     if(cinPop!==o)return;
     g.style.visibility='hidden';xp.classList.remove('wait');
     xpPlay(xp);
