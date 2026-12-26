@@ -1981,8 +1981,14 @@ ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.meta
 box.addEventListener('submit',function(e){e.preventDefault()});
 $('#go').addEventListener('click',function(){go(true)});
 $('#example').addEventListener('click',function(){
-  var was=ta.value;ta.value=['Company name, CIN','Reliance Industries Ltd, L17110MH1973PLC019786','AAA-1234','l17110 mh 1973 plc 019786','L17110MH1973PLC01978O','U72900LH2021PTC000123','U72200ZZ2015PTC012345','U72200KA2031PTC012345','AB-1234','ABCDE1234F','U74999DL2019OPC345678'].join('\n');
-  run(false);exOpen(was)});
+  // A sample should populate and check the input without opening a modal or
+  // locking the page. Keep the previous text available through Undo.
+  var was=ta.value;
+  ta.value=['Company name, CIN','Reliance Industries Ltd, L17110MH1973PLC019786','AAA-1234','l17110 mh 1973 plc 019786','L17110MH1973PLC01978O','U72900LH2021PTC000123','U72200ZZ2015PTC012345','U72200KA2031PTC012345','AB-1234','ABCDE1234F','U74999DL2019OPC345678'].join('\n');
+  nudge.hidden=true;
+  go(true);
+  if(was.trim())toast('Your list was replaced with the example.',was);
+});
 nudge.addEventListener('click',function(e){if(e.target.closest('button'))$('#example').click()});
 $('#clear').addEventListener('click',function(){var was=ta.value;ta.value='';run(false);ta.focus();toast('List cleared.',was)});
 function say(m){nudge.textContent=m;nudge.hidden=false;drawGutter()}
