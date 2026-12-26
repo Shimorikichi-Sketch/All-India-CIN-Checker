@@ -7,7 +7,7 @@ CONTENTS
 - data/india-states.meta.json: exact original map source/licence metadata
 
 IMPORTANT
-Keep the data folder beside index.html. Do not upload index.html alone.
+Keep the data folder beside index.html.
 The browser loads data/india-states.geojson and data/india-states.meta.json on demand using a relative URL, so it works at a Vercel root domain and under a GitHub Pages project subpath.
 
 VERCEL
